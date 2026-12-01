@@ -1,5 +1,4 @@
-import { notFound } from 'next/navigation';
-import { requireAdmin } from '@/lib/admin';
+import { requireAdminPage } from '@/lib/admin';
 import { AdminShell } from '@/components/admin/admin-shell';
 import { OfferManager } from '@/components/admin/offer-manager';
 import type { Offer } from '@/lib/commerce';
@@ -7,8 +6,7 @@ import type { Offer } from '@/lib/commerce';
 export const dynamic = 'force-dynamic';
 
 export default async function AdminOffersPage() {
-  const ctx = await requireAdmin();
-  if (!ctx) notFound();
+  const ctx = await requireAdminPage();
 
   const { data } = await ctx.admin.from('offers').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: true });
 
@@ -22,3 +20,5 @@ export default async function AdminOffersPage() {
     </AdminShell>
   );
 }
+
+

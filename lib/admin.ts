@@ -1,4 +1,5 @@
 import type { SupabaseClient, User } from '@supabase/supabase-js';
+import { notFound, redirect } from 'next/navigation';
 import { getServerUser } from './supabase/server';
 import { createSupabaseAdminClient } from './supabase/admin';
 
@@ -54,6 +55,18 @@ export async function requireAdmin(): Promise<AdminContext | null> {
   }
   if (!ok) return null;
   return { user, admin };
+}
+
+/**
+ * Page-level guard: unsigned -> /admin/login; signed-in non-admin -> 404
+ * (doesn't reveal the admin area). Returns the admin context.
+ */
+export async function requireAdminPage(): Promise<AdminContext> {
+  const { user } = await getServerUser();
+  if (!user) redirect('/admin/login');
+  const ctx = await requireAdmin();
+  if (!ctx) notFound();
+  return ctx;
 }
 
 export interface AdminUserRow {

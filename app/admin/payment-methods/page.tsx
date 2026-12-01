@@ -1,5 +1,4 @@
-import { notFound } from 'next/navigation';
-import { requireAdmin } from '@/lib/admin';
+import { requireAdminPage } from '@/lib/admin';
 import { AdminShell } from '@/components/admin/admin-shell';
 import { PaymentMethodManager } from '@/components/admin/payment-method-manager';
 import type { PaymentMethod } from '@/lib/commerce';
@@ -7,8 +6,7 @@ import type { PaymentMethod } from '@/lib/commerce';
 export const dynamic = 'force-dynamic';
 
 export default async function AdminPaymentMethodsPage() {
-  const ctx = await requireAdmin();
-  if (!ctx) notFound();
+  const ctx = await requireAdminPage();
 
   const { data } = await ctx.admin
     .from('payment_methods')
@@ -27,3 +25,5 @@ export default async function AdminPaymentMethodsPage() {
     </AdminShell>
   );
 }
+
+

@@ -1,14 +1,12 @@
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { requireAdmin } from '@/lib/admin';
+import { requireAdminPage } from '@/lib/admin';
 import { AdminShell } from '@/components/admin/admin-shell';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminOverview() {
-  const ctx = await requireAdmin();
-  if (!ctx) notFound();
+  const ctx = await requireAdminPage();
 
   const [{ count: userCount }, { count: portfolioCount }, { count: publishedCount }, { count: offerCount }, { count: pmCount }, { count: threadCount }] =
     await Promise.all([
@@ -47,3 +45,5 @@ export default async function AdminOverview() {
     </AdminShell>
   );
 }
+
+
