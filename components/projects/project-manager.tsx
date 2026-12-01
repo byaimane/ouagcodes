@@ -55,11 +55,32 @@ function fromProject(p: SyncedProject): FormState {
 export function ProjectManager({ initial }: { initial: SyncedProject[] }) {
   const router = useRouter();
   const [projects, setProjects] = useState<SyncedProject[]>(initial);
+  // add-by-git-link
+  const [gitUrl, setGitUrl] = useState('');
+  const [importing, setImporting] = useState(false);
+  const [gitError, setGitError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  async function importGit() {
+    if (!gitUrl.trim()) return;
+    setImporting(true); setGitError(null);
+    try {
+      const res = await fetch('/api/projects/import', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ repo_url: gitUrl.trim(), create: true }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) { setGitError(json.error ?? 'Import failed.'); return; }
+      setProjects((list) => [...list, json.project as SyncedProject]);
+      setGitUrl('');
+      router.refresh();
+    } finally { setImporting(false); }
+  }
 
   const set = (key: keyof FormState, value: string | boolean) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -177,6 +198,27 @@ export function ProjectManager({ initial }: { initial: SyncedProject[] }) {
 
   return (
     <div>
+      {/* Add a repo by git link — import everything about it */}
+      <div className="mb-5 rounded-xl border border-dashed border-border p-4">
+        <h3 className="text-sm font-semibold">Add a repo by git link</h3>
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          Paste any public GitHub or GitLab repo — we import name, description, stars, forks, language, topics, homepage & more.
+        </p>
+        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+          <Input
+            value={gitUrl}
+            onChange={(e) => setGitUrl(e.target.value)}
+            placeholder="https://github.com/owner/repo or https://gitlab.com/owner/repo"
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); importGit(); } }}
+            className="flex-1"
+          />
+          <Button onClick={importGit} disabled={importing || !gitUrl.trim()}>
+            {importing ? 'Importing…' : 'Import & add'}
+          </Button>
+        </div>
+        {gitError && <p className="mt-2 text-sm text-red-500">{gitError}</p>}
+      </div>
+
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm text-muted-foreground">
           {projects.length} {projects.length === 1 ? 'project' : 'projects'} · shown on your portfolio & the public

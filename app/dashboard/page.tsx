@@ -4,6 +4,7 @@ import { getServerUser } from '@/lib/supabase/server';
 import { Customizer } from '@/components/customizer/customizer';
 import { SignOutButton } from '@/components/sign-out-button';
 import { canonicalDomainFor } from '@/lib/portfolio';
+import { isAdminEmail, adminUserIds } from '@/lib/admin';
 import type { Portfolio, PortfolioView, Profile, SyncedProject, SyncStats } from '@/types/portfolio';
 
 export const dynamic = 'force-dynamic';
@@ -71,6 +72,12 @@ export default async function DashboardPage() {
           <Link href="/dashboard/projects" className="text-muted-foreground hover:text-foreground">Projects</Link>
           <a href="/board" className="text-muted-foreground hover:text-foreground">Board</a>
           <a href="/directory" className="text-muted-foreground hover:text-foreground">Directory</a>
+          <a href="/pricing" className="text-muted-foreground hover:text-foreground">Pricing</a>
+          {(isAdminEmail(user.email) ||
+            (profile as { is_admin?: boolean } | null)?.is_admin ||
+            adminUserIds().includes(user.id)) && (
+            <Link href="/admin" className="text-muted-foreground hover:text-foreground">Admin</Link>
+          )}
           <Link href="/dashboard/billing" className="text-muted-foreground hover:text-foreground">Billing</Link>
           <SignOutButton />
         </nav>

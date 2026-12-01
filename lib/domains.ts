@@ -28,6 +28,7 @@ const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * (`ouag.codes/<name>` → `/site/<name>`).
  */
 export const APP_PATH_ROUTES = new Set<string>([
+  'admin',
   'dashboard',
   'directory',
   'board',
