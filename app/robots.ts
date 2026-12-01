@@ -1,8 +1,6 @@
-import { createSupabaseAdminClient } from '@/lib/supabase/admin';
+import { MetadataRoute } from 'next';
 
-export const dynamic = 'force-dynamic';
-
-export async function generateRobots() {
+export default async function robots(): Promise<MetadataRoute.Robots> {
   const base = process.env.NEXT_PUBLIC_APP_URL ?? 'https://ouag.codes';
   return {
     rules: [
