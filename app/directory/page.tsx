@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getDirectoryEntries } from '@/lib/directory';
+import { getServerUser } from '@/lib/supabase/server';
 import { DirectoryGrid } from '@/components/directory/directory-grid';
+import { AddGitLinkCard } from '@/components/directory/add-git-link';
 import { Sparkles } from 'lucide-react';
 
-// Public directory — regenerate hourly as portfolios publish/update.
-export const revalidate = 3600;
+// Public directory — rendered dynamically so newly added repos/projects show immediately.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Developer Directory',
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DirectoryPage() {
-  const entries = await getDirectoryEntries();
+  const [entries, { user }] = await Promise.all([getDirectoryEntries(), getServerUser()]);
 
   return (
     <main className="min-h-screen">
@@ -44,7 +46,9 @@ export default async function DirectoryPage() {
           projects. Claim your own spot and your work gets listed here automatically.
         </p>
 
-        <div className="mt-8">
+        <AddGitLinkCard signedIn={Boolean(user)} />
+
+        <div className="mt-2">
           <DirectoryGrid entries={entries} />
         </div>
 

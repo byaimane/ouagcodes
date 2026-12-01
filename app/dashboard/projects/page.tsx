@@ -49,6 +49,12 @@ export default async function ProjectsDirectoryPage() {
           OUAGcodes directory. Synced GitHub/GitLab repos stay managed from the Studio.
         </p>
         <div className="mt-6">
+          {!p.is_published && (
+            <div className="mb-4 rounded-lg border border-yellow-500/50 bg-yellow-500/5 p-3 text-sm">
+              ⚠️ Your portfolio isn&apos;t published — projects won&apos;t appear in the public directory.{' '}
+              <Link href="/dashboard" className="font-medium underline">Publish in Studio →</Link>
+            </div>
+          )}
           <ProjectManager initial={(projects ?? []) as SyncedProject[]} />
         </div>
       </main>

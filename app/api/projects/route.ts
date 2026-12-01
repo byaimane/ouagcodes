@@ -47,6 +47,7 @@ async function bustPortfolioCache(supabase: Awaited<ReturnType<typeof getServerU
   await cacheDelete(`ouag:view:${p.subdomain}`);
   if (p.custom_domain) await cacheDelete(`ouag:view:${p.custom_domain}`);
   revalidatePath(`/site/${p.subdomain}`);
+  revalidatePath('/directory');
 }
 
 export async function POST(request: NextRequest) {

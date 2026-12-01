@@ -38,6 +38,7 @@ async function bust(supabase: Awaited<ReturnType<typeof getServerUser>>['supabas
   await cacheDelete(`ouag:view:${p.subdomain}`);
   if (p.custom_domain) await cacheDelete(`ouag:view:${p.custom_domain}`);
   revalidatePath(`/site/${p.subdomain}`);
+  revalidatePath('/directory');
 }
 
 /** PATCH /api/projects/[id] — edit a project (manual entries fully editable). */

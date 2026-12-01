@@ -80,6 +80,7 @@ export async function POST(request: NextRequest) {
   await cacheDelete(`ouag:view:${p.subdomain}`);
   if (p.custom_domain) await cacheDelete(`ouag:view:${p.custom_domain}`);
   revalidatePath(`/site/${p.subdomain}`);
+  revalidatePath('/directory');
 
   return NextResponse.json({ ok: true, project: created, imported });
 }
