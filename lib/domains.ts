@@ -30,6 +30,7 @@ const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const APP_PATH_ROUTES = new Set<string>([
   'dashboard',
   'directory',
+  'board',
   'site',
   'portfolio',
   'auth',

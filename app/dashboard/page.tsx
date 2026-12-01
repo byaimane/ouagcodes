@@ -68,6 +68,9 @@ export default async function DashboardPage() {
         </div>
         <nav className="flex items-center gap-3 text-sm">
           <a href={`https://${domain}`} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">View site ↗</a>
+          <Link href="/dashboard/projects" className="text-muted-foreground hover:text-foreground">Projects</Link>
+          <a href="/board" className="text-muted-foreground hover:text-foreground">Board</a>
+          <a href="/directory" className="text-muted-foreground hover:text-foreground">Directory</a>
           <Link href="/dashboard/billing" className="text-muted-foreground hover:text-foreground">Billing</Link>
           <SignOutButton />
         </nav>

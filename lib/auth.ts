@@ -11,7 +11,7 @@ import type { Provider } from '@/types/portfolio';
 export const GITHUB_SCOPES = 'read:user public_repo';
 export const GITLAB_SCOPES = 'read_user read_api read_repository';
 
-export async function signInWithProvider(provider: Provider, opts?: { next?: string; claimSubdomain?: string }) {
+export async function signInWithProvider(provider: 'github' | 'gitlab', opts?: { next?: string; claimSubdomain?: string }) {
   const supabase = createSupabaseBrowserClient();
   const redirect = new URL(`${APP_URL}/auth/callback`);
   if (opts?.next) redirect.searchParams.set('next', opts.next);

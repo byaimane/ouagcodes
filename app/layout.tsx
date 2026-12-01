@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: { default: 'OUAGcodes — Automated Developer Portfolio & Technical Resume', template: '%s · OUAGcodes' },
   description:
-    'Sign in with GitHub or GitLab, import repos, contribution graphs and language stats, and publish a modern portfolio on your own subdomain. ATS-friendly PDF resume. Pro: custom domains, premium themes.',
+    'Sign in with GitHub or GitLab, import repos, contribution graphs and language stats, and publish a modern portfolio on your own path on ouag.codes. Discussion board, public directory, ATS-friendly PDF resume — completely free.',
   applicationName: 'OUAGcodes',
   keywords: ['developer portfolio', 'technical resume', 'GitHub', 'GitLab', 'ouag.codes'],
 };

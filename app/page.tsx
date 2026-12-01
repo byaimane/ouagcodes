@@ -17,6 +17,7 @@ export default function LandingPage() {
           </a>
           <nav className="flex items-center gap-4 text-sm">
             <a href="/directory" className="text-muted-foreground hover:text-foreground">Directory</a>
+            <a href="/board" className="text-muted-foreground hover:text-foreground">Board</a>
             <a href="#templates" className="text-muted-foreground hover:text-foreground">Templates</a>
             <a href="#pricing" className="text-muted-foreground hover:text-foreground">Pricing</a>
             <a href="/dashboard" className="rounded-md bg-primary px-3 py-1.5 font-medium text-primary-foreground">Dashboard</a>

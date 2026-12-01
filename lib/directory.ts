@@ -92,7 +92,11 @@ export async function getDirectoryEntries(limit = 120): Promise<DirectoryEntry[]
       stars: stats.totalStars ?? projects.reduce((s, p) => s + p.stars, 0),
       forks: stats.totalForks ?? 0,
       repoCount: stats.totalRepos ?? projects.length,
-      languages: (stats.languages ?? []).map((l) => l.name).slice(0, 6),
+      languages: (() => {
+        const set = new Set((stats.languages ?? []).map((l) => l.name));
+        for (const p of projects) if (p.primary_language) set.add(p.primary_language);
+        return [...set].slice(0, 6);
+      })(),
       skills: (r.skills ?? []).slice(0, 8),
       projects: projects.slice(0, 3).map((p) => ({
         name: p.name,

@@ -4,7 +4,7 @@
 
 export type PlanTier = 'free' | 'pro';
 export type ThemeId = 'minimal-dark' | 'terminal-hacker' | 'bento-grid' | 'editorial-light';
-export type Provider = 'github' | 'gitlab';
+export type Provider = 'github' | 'gitlab' | 'manual';
 
 // ---------------------------------------------------------------------------
 // DB rows (mirror supabase/migrations/0001_init.sql)
