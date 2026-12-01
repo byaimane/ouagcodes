@@ -13,11 +13,11 @@ export function AdminShell({ title, children }: { title: string; children: React
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-3">
           <Link href="/admin" className="flex items-center gap-2 font-bold">
             <ShieldCheck className="h-5 w-5 text-primary" /> Admin
           </Link>
-          <nav className="flex items-center gap-4 text-sm">
+          <nav className="flex flex-wrap items-center gap-4 text-sm">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className="text-muted-foreground hover:text-foreground">
                 {n.label}
@@ -36,3 +36,4 @@ export function AdminShell({ title, children }: { title: string; children: React
     </div>
   );
 }
+

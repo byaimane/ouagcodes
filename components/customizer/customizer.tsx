@@ -145,7 +145,7 @@ export function Customizer({ initial }: { initial: PortfolioView }) {
   const orderedProjects = [...projects].sort((a, b) => a.display_order - b.display_order);
 
   return (
-    <div className="grid h-[calc(100vh-4rem)] grid-cols-1 lg:grid-cols-2">
+    <div className="grid grid-cols-1 lg:grid-cols-2 lg:h-[calc(100vh-4rem)]">
       {/* ---------------- LEFT: editor ---------------- */}
       <div className="overflow-y-auto border-r border-border bg-background p-5">
         <div className="mb-4 flex items-center justify-between">

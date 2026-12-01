@@ -59,7 +59,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="flex h-16 items-center justify-between border-b border-border px-5">
+      <header className="flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-2">
         <div className="flex items-center gap-4">
           <Link href="/" className="font-bold tracking-tight">OUAGcodes</Link>
           <span className="rounded bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
@@ -67,7 +67,7 @@ export default async function DashboardPage() {
           </span>
           {isPro ? <span className="rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-2 py-0.5 text-[10px] font-semibold text-white">PRO</span> : null}
         </div>
-        <nav className="flex items-center gap-3 text-sm">
+        <nav className="flex flex-wrap items-center gap-3 text-sm">
           <a href={`https://${domain}`} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">View site ↗</a>
           <Link href="/dashboard/projects" className="text-muted-foreground hover:text-foreground">Projects</Link>
           <a href="/board" className="text-muted-foreground hover:text-foreground">Board</a>
@@ -86,3 +86,4 @@ export default async function DashboardPage() {
     </div>
   );
 }
+

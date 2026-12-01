@@ -57,3 +57,24 @@
 :root {
   --ouag-accent: #6366f1;
 }
+
+/* ----------------------------------------------------------------------------
+   Mobile-first safety net
+   ------------------------------------------------------------------------- */
+@layer base {
+  /* never let the page scroll horizontally on small screens */
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; }
+
+  /* media + vectors never overflow their container */
+  img, picture, video, canvas, svg { max-width: 100%; height: auto; }
+
+  /* iOS: don't auto-zoom when focusing small inputs (needs >=16px computed) */
+  @media (max-width: 640px) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+
+  /* long URLs / code shouldn't break layout on phones */
+  code, pre, a { overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: auto; }
+}

@@ -10,12 +10,12 @@ export default function LandingPage() {
     <main className="min-h-screen">
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4">
           <a href="/" className="flex items-center gap-2 font-bold tracking-tight">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="h-4 w-4" /></span>
             OUAGcodes
           </a>
-          <nav className="flex items-center gap-4 text-sm">
+          <nav className="flex flex-wrap items-center gap-4 text-sm">
             <a href="/directory" className="text-muted-foreground hover:text-foreground">Directory</a>
             <a href="/board" className="text-muted-foreground hover:text-foreground">Board</a>
             <a href="#templates" className="text-muted-foreground hover:text-foreground">Templates</a>
@@ -108,3 +108,4 @@ function Feature({ icon: Icon, title, body }: { icon: typeof Zap; title: string;
     </div>
   );
 }
+
