@@ -1,11 +1,6 @@
-import type { Metadata } from 'next';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 
 export const dynamic = 'force-dynamic';
-
-export default function Sitemap() {
-  return null;
-}
 
 interface PortfolioRow {
   subdomain: string;

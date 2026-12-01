@@ -1,8 +1,6 @@
-export const dynamic = 'force-dynamic';
+import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 
-export default function Robots() {
-  return null;
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateRobots() {
   const base = process.env.NEXT_PUBLIC_APP_URL ?? 'https://ouag.codes';
