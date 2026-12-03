@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { Code2, Keyboard, Monitor, Shield, Layer, Settings, Shield as ShieldIcon, Book as BookIcon } from 'lucide-react';
+import { Code2 } from 'lucide-react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'default' | 'link' | 'ghost' | 'danger' | 'code' | 'terminal';
@@ -54,7 +54,7 @@ export function Button({
   const variantStyle = variants[variant as keyof typeof variants] || variants.default;
   const sizeStyle = size === 'sm' ? 'text-sm py-1.5' : size === 'lg' ? 'text-lg py-3' : '';
   const iconElement = icon ? <Code2 className="mr-2 h-4 w-4" /> : null;
-  const codeElement = code ? <span className="text-xs font-mono bg-gray-800 rounded px-1 py-0.5 mr-1">{code}</code> : null;
+  const codeElement = code ? <span className="text-xs font-mono bg-gray-800 rounded px-1 py-0.5 mr-1">{code}</span> : null;
   const shortcutElement = keyboardShortcut ? <span className="text-xs text-muted-foreground ml-2 opacity-70">⌘+${keyboardShortcut}</span> : null;
 
   return (
